@@ -39,6 +39,7 @@
       <a class="nav-link" href="#panduan" title="Pilah Sampah"><i class="bi bi-funnel"></i> <span>Pilah Sampah</span></a>
       <a class="nav-link" href="#" title="Pembayaran"><i class="bi bi-cash-stack"></i> <span>Pembayaran</span></a>
       <a class="nav-link" href="#community" title="Komunitas"><i class="bi bi-chat-square-text"></i> <span>Komunitas</span></a>
+      <a class="nav-link" href="anggota.html" title="Anggota Kelompok"><i class="bi bi-people"></i> <span>Anggota Kelompok</span></a>
     </nav>
 
     <div class="mt-auto d-flex align-items-center gap-2 pt-4">
@@ -62,11 +63,36 @@
       <input type="search" class="form-control search-box" placeholder="Cari...">
       <div class="d-flex align-items-center gap-3 fs-5">
         <button class="btn btn-sm btn-outline-secondary" type="button" id="changeNameBtn" title="Ganti nama"><i class="bi bi-person-gear"></i><span class="d-none d-md-inline ms-1">Nama</span></button>
-        <i class="bi bi-moon" role="button" id="themeBtn" title="Mode gelap"></i>
-        <i class="bi bi-gear" role="button"></i>
-        <span class="position-relative"><i class="bi bi-bell" role="button"></i>
-          <span class="position-absolute top-0 start-100 translate-middle p-1 bg-info rounded-circle"></span>
-        </span>
+        <button class="btn btn-link p-0 text-secondary icon-action" type="button" id="themeBtn" title="Mode gelap" aria-label="Ganti tema">
+          <i class="bi bi-moon" aria-hidden="true"></i>
+        </button>
+        <button class="btn btn-link p-0 text-secondary icon-action" type="button" id="settingsBtn" title="Pengaturan" aria-label="Buka pengaturan">
+          <i class="bi bi-gear" aria-hidden="true"></i>
+        </button>
+        <div class="dropdown">
+          <button class="notification-toggle" type="button" id="notificationToggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifikasi, 3 belum dibaca">
+            <i class="bi bi-bell" aria-hidden="true"></i>
+            <span class="notification-count" id="notificationCount" aria-live="polite">3</span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end notification-menu" aria-labelledby="notificationToggle">
+            <div class="notification-heading">
+              <h2>Notifikasi</h2>
+              <button type="button" id="markAllNotificationsRead">Tandai dibaca</button>
+            </div>
+            <button type="button" class="dropdown-item notification-item is-unread" data-notification-id="schedule">
+              <span class="notification-icon"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
+              <span class="notification-copy"><strong>Jadwal pengangkutan</strong><span>Ada 3 jadwal pengangkutan yang akan datang.</span><small>Hari ini</small></span>
+            </button>
+            <button type="button" class="dropdown-item notification-item is-unread" data-notification-id="community">
+              <span class="notification-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+              <span class="notification-copy"><strong>Kabar komunitas</strong><span>Warga mengadakan kegiatan bank sampah di lingkunganmu.</span><small>1 jam lalu</small></span>
+            </button>
+            <button type="button" class="dropdown-item notification-item is-unread" data-notification-id="sorting">
+              <span class="notification-icon"><i class="bi bi-recycle" aria-hidden="true"></i></span>
+              <span class="notification-copy"><strong>Tips memilah sampah</strong><span>Pisahkan sampah organik dan anorganik sebelum dijadwalkan.</span><small>Kemarin</small></span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -276,6 +302,30 @@
       <div class="small text-secondary mt-3">
         Catatan: angka SIPSN berubah terus karena kab/kota mengunggah data bertahap, jadi total tiap tahun bisa beda antar laporan. Pembagian organik/non-organik di atas hanya estimasi, bukan klasifikasi resmi SIPSN.
       </div>
+
+      <details class="cc-card national-details mt-3">
+        <summary>
+          <span><strong>Rincian data nasional</strong><small>Komposisi sampah dan perkiraan tonase tahunan</small></span>
+        </summary>
+        <div class="p-3 p-md-4">
+          <p class="small text-secondary">Estimasi tonase dihitung dari total 24,8 juta ton per tahun dikalikan persentase komposisi, dibulatkan satu desimal.</p>
+          <div class="table-responsive">
+            <table class="table table-cc align-middle mb-0">
+              <thead><tr><th>Jenis sampah</th><th>Komposisi</th><th>Perkiraan tonase per tahun</th></tr></thead>
+              <tbody>
+                <tr><td>Sisa makanan</td><td>40,77%</td><td>≈ 10,1 juta ton/tahun</td></tr>
+                <tr><td>Plastik</td><td>20,52%</td><td>≈ 5,1 juta ton/tahun</td></tr>
+                <tr><td>Kayu / ranting</td><td>13,13%</td><td>≈ 3,3 juta ton/tahun</td></tr>
+                <tr><td>Lainnya</td><td>25,58%</td><td>≈ 6,3 juta ton/tahun</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="national-household mt-3">
+            <strong>Sumber sampah rumah tangga</strong>
+            <span>Perkiraan dari 56,7% total: <b>≈ 14,1 juta ton/tahun</b></span>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- ============ PANDUAN PILAH ============ -->
@@ -312,6 +362,49 @@
   </main>
 </div>
 
+<div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="settingsForm">
+      <div class="modal-header">
+        <h2 class="modal-title h5 fw-bold" id="settingsTitle"><i class="bi bi-gear me-2 text-teal"></i>Pengaturan</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body vstack gap-3">
+        <div>
+          <label class="form-label fw-semibold" for="languagePreference">Bahasa</label>
+          <select class="form-select" id="languagePreference">
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ja">日本語</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label fw-semibold" for="themePreference">Tema tampilan</label>
+          <select class="form-select" id="themePreference">
+            <option value="light">Terang</option>
+            <option value="dark">Gelap</option>
+          </select>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" id="notificationsPreference">
+          <label class="form-check-label fw-semibold" for="notificationsPreference">Aktifkan notifikasi</label>
+          <div class="form-text">Matikan untuk menyembunyikan notifikasi dari lonceng.</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+        <button type="submit" class="btn btn-teal">Simpan pengaturan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div class="toast" id="settingsToast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast-body" id="settingsToastMessage"></div>
+  </div>
+</div>
+
 <div class="modal fade" id="changeNameModal" tabindex="-1" aria-labelledby="changeNameTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-sm">
     <form class="modal-content" id="changeNameForm">
@@ -328,6 +421,7 @@
   <a class="mobile-nav-home" href="#overview" aria-label="Beranda utama"><i class="bi bi-house-door-fill"></i></a>
   <a class="mobile-nav-link" href="#pelacakan"><i class="bi bi-geo-alt"></i><span>Peta</span></a>
   <a class="mobile-nav-link" href="#community"><i class="bi bi-chat-square-text"></i><span>Komunitas</span></a>
+  <a class="mobile-nav-link" href="anggota.html"><i class="bi bi-people"></i><span>Anggota</span></a>
 </nav>
 
 <!-- ============ MODAL JADWAL ============ -->
@@ -342,10 +436,10 @@
         <div>
           <label class="form-label small fw-semibold">Jenis sampah</label>
           <select class="form-select" id="fType" required>
-            <option>Organik</option>
-            <option>Anorganik</option>
-            <option>Residu</option>
-            <option>B3</option>
+            <option value="Organik">Organik</option>
+            <option value="Anorganik">Anorganik</option>
+            <option value="Residu">Residu</option>
+            <option value="B3">B3</option>
           </select>
         </div>
         <div>
