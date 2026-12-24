@@ -219,38 +219,38 @@
       <div class="d-flex flex-wrap align-items-end justify-content-between mb-3">
         <div>
           <h4 class="fw-bold mb-0">Data Sampah Indonesia</h4>
-          <div class="text-secondary small">Sumber: SIPSN Kementerian Lingkungan Hidup, data tahun 2025</div>
+          <div class="text-secondary small">Sumber: SIPSN KLH/BPLH · data terverifikasi, pembaruan 2026</div>
         </div>
-        <span class="badge text-bg-light border mt-2 mt-md-0">Data dari 244 kab/kota yang sudah melapor</span>
+        <span class="badge text-bg-light border mt-2 mt-md-0">Ringkasan nasional resmi</span>
       </div>
 
       <div class="row g-3 mb-3">
         <div class="col-6 col-lg-3">
           <div class="cc-card p-3 h-100">
             <div class="small text-secondary">Timbulan sampah</div>
-            <div class="stat-value text-teal">24,8 jt</div>
-            <div class="small text-secondary">ton per tahun</div>
+            <div class="stat-value text-teal">144.157</div>
+            <div class="small text-secondary">ton per hari</div>
           </div>
         </div>
         <div class="col-6 col-lg-3">
           <div class="cc-card p-3 h-100">
             <div class="small text-secondary">Terkelola</div>
-            <div class="stat-value text-cgreen">34,5%</div>
-            <div class="small text-secondary">&asymp; 8,5 juta ton</div>
+            <div class="stat-value text-cgreen">24,69%</div>
+            <div class="small text-secondary">35.591 ton per hari</div>
           </div>
         </div>
         <div class="col-6 col-lg-3">
           <div class="cc-card p-3 h-100">
             <div class="small text-secondary">Belum terkelola</div>
-            <div class="stat-value text-danger">65,5%</div>
-            <div class="small text-secondary">&asymp; 16,3 juta ton</div>
+            <div class="stat-value text-danger">75,31%</div>
+            <div class="small text-secondary">108.567 ton per hari</div>
           </div>
         </div>
         <div class="col-6 col-lg-3">
           <div class="cc-card p-3 h-100">
-            <div class="small text-secondary">Dari rumah tangga</div>
-            <div class="stat-value">56,7%</div>
-            <div class="small text-secondary">sumber terbesar</div>
+            <div class="small text-secondary">Daerah sudah diverifikasi</div>
+            <div class="stat-value">488</div>
+            <div class="small text-secondary">kabupaten/kota</div>
           </div>
         </div>
       </div>
@@ -258,71 +258,62 @@
       <div class="row g-3">
         <div class="col-lg-5">
           <div class="cc-card p-4 h-100">
-            <h6 class="fw-bold">Organik vs Non-organik</h6>
-            <p class="small text-secondary">Estimasi dari komposisi jenis sampah nasional 2025 (sisa makanan + kayu/ranting dihitung organik).</p>
+            <h6 class="fw-bold">Sampah terkelola vs belum terkelola</h6>
+            <p class="small text-secondary">Porsi dari total timbulan pada ringkasan nasional SIPSN.</p>
             <div class="mx-auto" style="max-width:240px">
-              <canvas id="orgChart" aria-label="Diagram organik dan non-organik"></canvas>
+              <canvas id="wasteManagementChart" aria-label="Diagram persentase sampah terkelola dan belum terkelola"></canvas>
             </div>
             <div class="d-flex justify-content-center gap-4 mt-3 small">
-              <span><span class="dot" style="background:#16a34a"></span> Organik &asymp; 53,9%</span>
-              <span><span class="dot" style="background:#0e7490"></span> Non-organik &asymp; 46,1%</span>
+              <span><span class="dot" style="background:#16a34a"></span> Terkelola 24,69%</span>
+              <span><span class="dot" style="background:#0e7490"></span> Belum terkelola 75,31%</span>
             </div>
           </div>
         </div>
 
         <div class="col-lg-7">
           <div class="cc-card p-4 h-100">
-            <h6 class="fw-bold">Komposisi sampah menurut jenis</h6>
-            <p class="small text-secondary">Tiga jenis terbesar dari total timbulan nasional.</p>
+            <h6 class="fw-bold">Fasilitas pengelolaan sampah</h6>
+            <p class="small text-secondary">Jumlah fasilitas pada ringkasan resmi SIPSN.</p>
 
-            <div class="mb-3">
-              <div class="d-flex justify-content-between small mb-1"><span><span class="badge text-bg-success me-2">Organik</span>Sisa makanan</span><strong>40,77%</strong></div>
-              <div class="progress"><div class="progress-bar bg-success" style="width:40.77%"></div></div>
+            <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+              <span>Jumlah TPA</span><strong>503</strong>
             </div>
-            <div class="mb-3">
-              <div class="d-flex justify-content-between small mb-1"><span><span class="badge me-2" style="background:#0e7490">Anorganik</span>Plastik</span><strong>20,52%</strong></div>
-              <div class="progress"><div class="progress-bar" style="width:20.52%;background:#0e7490"></div></div>
+            <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+              <span>BSU aktif</span><strong>22.210</strong>
             </div>
-            <div class="mb-3">
-              <div class="d-flex justify-content-between small mb-1"><span><span class="badge text-bg-success me-2">Organik</span>Kayu / ranting</span><strong>13,13%</strong></div>
-              <div class="progress"><div class="progress-bar bg-success" style="width:13.13%"></div></div>
+            <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+              <span>BSI aktif</span><strong>408</strong>
             </div>
-            <div class="mb-3">
-              <div class="d-flex justify-content-between small mb-1"><span><span class="badge text-bg-secondary me-2">Lainnya</span>Kertas, logam, kaca, kain, dll.</span><strong>25,58%</strong></div>
-              <div class="progress"><div class="progress-bar bg-secondary" style="width:25.58%"></div></div>
-            </div>
-
-            <div class="small text-secondary border-top pt-3">
-              Dari sekitar 10,8 juta ton sampah plastik, tingkat daur ulangnya baru sekitar 22%.
+            <div class="d-flex justify-content-between align-items-center py-3">
+              <span>TPS 3R aktif</span><strong>2.874</strong>
             </div>
           </div>
         </div>
       </div>
 
       <div class="small text-secondary mt-3">
-        Catatan: angka SIPSN berubah terus karena kab/kota mengunggah data bertahap, jadi total tiap tahun bisa beda antar laporan. Pembagian organik/non-organik di atas hanya estimasi, bukan klasifikasi resmi SIPSN.
+        Persentase dan tonase ditampilkan sesuai ringkasan resmi SIPSN. Angka nasional dapat berubah saat data diverifikasi dan diperbarui.
       </div>
 
       <details class="cc-card national-details mt-3">
         <summary>
-          <span><strong>Rincian data nasional</strong><small>Komposisi sampah dan perkiraan tonase tahunan</small></span>
+          <span><strong>Rincian indikator resmi</strong><small>Snapshot terverifikasi SIPSN 2026</small></span>
         </summary>
         <div class="p-3 p-md-4">
-          <p class="small text-secondary">Estimasi tonase dihitung dari total 24,8 juta ton per tahun dikalikan persentase komposisi, dibulatkan satu desimal.</p>
           <div class="table-responsive">
             <table class="table table-cc align-middle mb-0">
-              <thead><tr><th>Jenis sampah</th><th>Komposisi</th><th>Perkiraan tonase per tahun</th></tr></thead>
+              <thead><tr><th>Indikator</th><th>Nilai resmi</th><th>Satuan / keterangan</th></tr></thead>
               <tbody>
-                <tr><td>Sisa makanan</td><td>40,77%</td><td>≈ 10,1 juta ton/tahun</td></tr>
-                <tr><td>Plastik</td><td>20,52%</td><td>≈ 5,1 juta ton/tahun</td></tr>
-                <tr><td>Kayu / ranting</td><td>13,13%</td><td>≈ 3,3 juta ton/tahun</td></tr>
-                <tr><td>Lainnya</td><td>25,58%</td><td>≈ 6,3 juta ton/tahun</td></tr>
+                <tr><td>Timbulan sampah</td><td>144.157</td><td>ton per hari</td></tr>
+                <tr><td>Sampah terkelola</td><td>35.591 · 24,69%</td><td>ton per hari · persentase</td></tr>
+                <tr><td>Sampah belum terkelola</td><td>108.567 · 75,31%</td><td>ton per hari · persentase</td></tr>
+                <tr><td>TPA</td><td>503</td><td>fasilitas</td></tr>
+                <tr><td>BSU aktif</td><td>22.210</td><td>unit</td></tr>
+                <tr><td>BSI aktif</td><td>408</td><td>unit</td></tr>
+                <tr><td>TPS 3R aktif</td><td>2.874</td><td>unit</td></tr>
+                <tr><td>Daerah sudah diverifikasi</td><td>488</td><td>kabupaten/kota</td></tr>
               </tbody>
             </table>
-          </div>
-          <div class="national-household mt-3">
-            <strong>Sumber sampah rumah tangga</strong>
-            <span>Perkiraan dari 56,7% total: <b>≈ 14,1 juta ton/tahun</b></span>
           </div>
         </div>
       </details>
@@ -356,8 +347,48 @@
       </div>
     </section>
 
-    <footer class="text-secondary small border-top pt-3">
-      Sumber data: SIPSN KLH (portal-sipsn.kemenlh.go.id), diolah dari laporan GoodStats &amp; Kompas.com 2025-2026.
+    <footer class="data-sources mt-4" id="sumber-data">
+      <div class="data-sources-heading">
+        <div class="data-sources-mark"><i class="bi bi-shield-check"></i></div>
+        <div class="data-sources-title">
+          <div class="data-sources-eyebrow">Transparansi data</div>
+          <h5 class="fw-bold text-body mb-0">Bukti dan sumber data</h5>
+        </div>
+        <span class="data-sources-badge"><i class="bi bi-patch-check-fill"></i> Snapshot resmi 2026</span>
+      </div>
+
+      <div class="data-sources-note">
+        <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+        <p>Seluruh indikator nasional pada halaman ini memakai snapshot SIPSN dengan status “Data Terverifikasi Update 2026”. Sumber tidak merinci tahun pelaporan tiap indikator, sehingga angka ditampilkan sebagai snapshot resmi yang diperbarui 2026.</p>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <a class="data-source-card" href="https://sampahnasional.kemenlh.go.id/" target="_blank" rel="noopener noreferrer">
+            <span class="data-source-icon"><i class="bi bi-globe2"></i></span>
+            <span class="data-source-copy">
+              <small>Portal pemerintah</small>
+              <strong>Portal resmi Sistem Informasi Kinerja Pengelolaan Sampah Nasional (SIPSN), KLH/BPLH</strong>
+            </span>
+            <i class="bi bi-arrow-up-right data-source-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="col-md-6">
+          <a class="data-source-card" href="https://sampahnasional.kemenlh.go.id/export/statistik-pengelolaan-sampah" target="_blank" rel="noopener noreferrer">
+            <span class="data-source-icon"><i class="bi bi-file-earmark-bar-graph"></i></span>
+            <span class="data-source-copy">
+              <small>Ekspor statistik</small>
+              <strong>Ekspor resmi Statistik Pengelolaan Sampah — ringkasan nasional dan indikator fasilitas</strong>
+            </span>
+            <i class="bi bi-arrow-up-right data-source-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="data-sources-meta">
+        <span><i class="bi bi-calendar3" aria-hidden="true"></i> Diakses 24 Desember 2026.</span>
+        <span>Angka mengikuti ekspor resmi; pembaruan berikutnya dapat mengubah nilai setelah verifikasi.</span>
+      </div>
     </footer>
   </main>
 </div>
